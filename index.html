@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ciudad en Movimiento</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="barra">
+            <strong class="marca">
+                <svg width="43" height="43" viewBox="0 0 44 44" aria-hidden="true">
+                    <rect width="44" height="44" rx="12" fill="#ffbf47"/>
+                    <path d="M10 31V20Q10 14 16 14H34M20 33V28Q20 23 25 23H34" fill="none" stroke="#102d46" stroke-width="5"/>
+                    <circle cx="32" cy="32" r="3" fill="#102d46"/>
+                </svg>
+                Ciudad en Movimiento
+            </strong>
+            <nav aria-label="Modo de viaje">
+                <a href="#rapida">Ruta rápida</a>
+                <a href="#accesible">Sin escaleras</a>
+                <a href="#pasos">Paso a paso</a>
+            </nav>
+            <button id="letra" aria-pressed="false" aria-label="Ampliar texto">A+</button>
+        </div>
+    </header>
+    <main>
+        <div class="fila">
+            <div>
+                <small id="categoria"></small>
+                <h1 id="titulo"></h1>
+            </div>
+            <button id="compartir">Compartir ruta ↗</button>
+        </div>
+        <div class="trayecto">
+            <strong id="origen">Mercado Sur</strong>
+            <button id="invertir" aria-label="Intercambiar origen y destino" title="Intercambiar origen y destino">⇄</button>
+            <strong id="destino">Plaza Mayor</strong>
+            <span>Salida <b>17:30</b></span>
+        </div>
+        <p id="mensaje" role="status"></p>
+        <div class="columnas">
+            <div>
+                <section id="rapida">
+                    <h2>Compara las rutas</h2>
+                    <div id="opciones"></div>
+                </section>
+                <section id="accesible" hidden>
+                    <h2>Accesos del recorrido</h2>
+                    <p class="aviso">Ascensor de Central fuera de servicio. Las dos opciones evitan esa estación.</p>
+                    <label for="acceso">Elige cómo viajar</label>
+                    <select id="acceso">
+                        <option value="1">Bus directo con rampa</option>
+                        <option value="3">Transporte vecinal de piso bajo</option>
+                    </select>
+                    <ul id="lista"></ul>
+                </section>
+                <section id="pasos" hidden>
+                    <h2>Prepara tu viaje</h2>
+                    <p id="resumen"></p>
+                    <div class="fila">
+                        <button id="leer">▷ Escuchar pasos</button>
+                        <button id="parar" disabled>Detener</button>
+                    </div>
+                </section>
+                <article>
+                    <div class="fila">
+                        <h2 id="detalle">Tu recorrido</h2>
+                        <b id="total"></b>
+                    </div>
+                    <ol id="tramos"></ol>
+                    <div id="avance" hidden>
+                        <p id="actual" aria-live="polite"></p>
+                        <button id="atras">Anterior</button>
+                        <button id="siguiente">Siguiente</button>
+                    </div>
+                    <div class="fila acciones">
+                        <button class="principal" id="iniciar">Iniciar recorrido</button>
+                        <button id="reserva">Reservar viaje</button>
+                    </div>
+                    <p role="status" id="estado"></p>
+                </article>
+            </div>
+            <div>
+                <figure>
+                    <img id="mapa" src="img/ruta0.svg" alt="Esquema del trayecto descrito en los pasos">
+                    <figcaption><b id="linea"></b><span>Mapa esquemático</span></figcaption>
+                </figure>
+                <aside>
+                    <small>✦ &nbsp; IA SIMULADA</small>
+                    <h2 id="consejo" aria-live="polite"></h2>
+                    <p id="motivo"></p>
+                    <div id="edicion" hidden>
+                        <label for="alternativa">Prefiero esta opción</label>
+                        <select id="alternativa"></select>
+                    </div>
+                    <div class="fila" id="decisiones">
+                        <button class="principal" id="aceptar">Aceptar</button>
+                        <button id="editar">Modificar</button>
+                        <button id="rechazar">Rechazar</button>
+                    </div>
+                    <button id="volver" hidden>Volver a ver sugerencia</button>
+                </aside>
+                <details>
+                    <summary id="hora">Estado del servicio · 17:25</summary>
+                    <button id="demora">Simular demora de 10 min</button>
+                    <p>Datos de ejemplo del panel municipal. Av. Central con tráfico, ascensor de Central inoperativo y 6 bicicletas en cada extremo. Los tiempos incluyen el tráfico previsto.</p>
+                    <p>El enlace comparte la ruta elegida y abre la información disponible al consultarlo. No incluye tu ubicación ni tu reserva.</p>
+                </details>
+            </div>
+        </div>
+    </main>
+    <dialog aria-labelledby="pregunta">
+        <h2 id="pregunta">¿Confirmas la reserva?</h2>
+        <p id="importe"></p>
+        <p>Reserva simulada para una persona. No se realiza ningún cobro.</p>
+        <button id="cancelar">Cancelar</button>
+        <button class="principal" id="confirmar">Confirmar</button>
+    </dialog>
+</body>
+</html>
